@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Batch Upload | Grid Guard{% endblock %}
+{% block content %}
+<section class="section-head">
+  <p class="eyebrow">CSV analysis</p>
+  <h1>Batch Prediction Upload</h1>
+  <p>Upload a CSV matching either dataset format. The first 1,000 rows are scored for a fast, reliable demo.</p>
+</section>
+
+<section class="panel">
+  <form id="batchForm" class="upload-box">
+    <input type="file" name="file" accept=".csv" required>
+    <button class="primary-btn" type="submit">Analyze CSV</button>
+  </form>
+  <div id="batchSummary" class="batch-summary"></div>
+  <div class="table-wrap">
+    <table id="batchTable">
+      <thead>
+        <tr><th>#</th><th>Mode</th><th>Prediction</th><th>Risk</th><th>Top Explanation</th></tr>
+      </thead>
+      <tbody><tr><td colspan="5">Upload a file to begin.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>window.GridGuard.bindBatchForm();</script>
+{% endblock %}
+

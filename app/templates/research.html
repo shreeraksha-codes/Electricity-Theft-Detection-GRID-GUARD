@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Research | Grid Guard{% endblock %}
+{% block content %}
+<section class="section-head">
+  <p class="eyebrow">Project grounding</p>
+  <h1>Research Basis</h1>
+  <p>This implementation follows the smart-grid theft detection workflow described in the supplied IJERT paper, then extends it with model comparison for validation performance.</p>
+</section>
+
+<section class="research-grid">
+  <article class="panel">
+    <h2>Paper-aligned workflow</h2>
+    <p>The research paper proposes AI-driven electricity theft detection using smart-meter consumption behavior, feature extraction, ANN-based classification, and a Flask web application for real-time prediction.</p>
+    <ul class="clean-list">
+      <li>Preprocess smart-meter records.</li>
+      <li>Extract consumption and statistical features.</li>
+      <li>Train a classifier to distinguish normal and suspicious behavior.</li>
+      <li>Present predictions through a web interface.</li>
+    </ul>
+  </article>
+  <article class="panel">
+    <h2>Grid Guard extension</h2>
+    <p>The project compares Logistic Regression, Random Forest, HistGradientBoosting, and an MLP neural-network baseline, then selects the best-performing model by F1 score for prediction.</p>
+    <ul class="clean-list">
+      <li>Primary 70k smart-meter dataset support.</li>
+      <li>Secondary statistical-feature dataset support.</li>
+      <li>Explainable risk reasons for review and audit clarity.</li>
+      <li>Render-ready deployment from one Flask service.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Model Evaluation Note</h2>
+  <p>The current dashboard metrics are measured on the provided clean 80/20 stratified test split. The dataset appears highly separable, so tree-based models can reach perfect scores on this benchmark. This should be presented as supplied-dataset performance, not as a guarantee for noisy real-world smart-meter deployments.</p>
+  <p>For real utility use, the system should be revalidated on live meter data, checked for missing readings and seasonal drift, and periodically retrained as theft patterns change.</p>
+</section>
+{% endblock %}

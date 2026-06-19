@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Predict | Grid Guard{% endblock %}
+{% block content %}
+<section class="section-head">
+  <p class="eyebrow">Real-time screening</p>
+  <h1>Single Consumer Prediction</h1>
+  <p>Enter smart-meter readings or paper-style statistical features and receive a risk score with an explanation.</p>
+</section>
+
+<section class="predict-layout">
+  <form id="predictForm" class="panel form-panel">
+    <div class="panel-heading">
+      <h2>Consumer Inputs</h2>
+      <select name="mode" id="modeSelect">
+        <option value="primary">Smart-meter dataset</option>
+        <option value="statistical">Statistical feature dataset</option>
+      </select>
+    </div>
+
+    <div class="field-grid feature-group" data-mode="primary">
+      <label>Voltage <input name="voltage" type="number" step="0.01" value="220.5"></label>
+      <label>Current <input name="current" type="number" step="0.01" value="5.2"></label>
+      <label>Power <input name="power" type="number" step="0.01" value="1080"></label>
+      <label>Daily kWh <input name="daily_consumption_kwh" type="number" step="0.01" value="12.4"></label>
+      <label>Meter reading <input name="meter_reading" type="number" step="0.01" value="5100"></label>
+      <label>Tamper flag <input name="tamper_flag" type="number" min="0" max="1" step="1" value="0"></label>
+      <label>Anomaly score <input name="anomaly_score" type="number" min="0" max="1" step="0.001" value="0.28"></label>
+    </div>
+
+    <div class="field-grid feature-group hidden" data-mode="statistical">
+      <label>Mean <input name="mean" type="number" step="0.001" value="2.1"></label>
+      <label>Median <input name="median" type="number" step="0.001" value="2.0"></label>
+      <label>Max <input name="max" type="number" step="0.001" value="3.7"></label>
+      <label>Min <input name="min" type="number" step="0.001" value="1.2"></label>
+      <label>Std dev <input name="std_dev" type="number" step="0.001" value="0.52"></label>
+      <label>Total energy <input name="total_energy" type="number" step="0.001" value="50.4"></label>
+      <label>Count <input name="count" type="number" step="1" value="24"></label>
+    </div>
+
+    <button class="primary-btn" type="submit">Run Prediction</button>
+  </form>
+
+  <article id="predictionResult" class="panel result-panel">
+    <span class="metric-label">Prediction result</span>
+    <h2>Awaiting input</h2>
+    <p>Submit readings to see risk percentage, label, and explainable signals.</p>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>window.GridGuard.bindPredictForm();</script>
+{% endblock %}
+

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}History | Grid Guard{% endblock %}
+{% block content %}
+<section class="section-head">
+  <p class="eyebrow">Audit trail</p>
+  <h1>Prediction History</h1>
+  <p>The most recent predictions are retained for examiner walkthroughs and project demonstrations.</p>
+</section>
+
+<section class="panel">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Mode</th><th>Prediction</th><th>Risk</th><th>Severity</th><th>Model</th></tr>
+      </thead>
+      <tbody>
+        {% for item in history %}
+        <tr>
+          <td>{{ item.created_at }}</td>
+          <td>{{ item.mode }}</td>
+          <td>{{ item.prediction }}</td>
+          <td>{{ item.risk_percent }}%</td>
+          <td><span class="badge {{ item.severity }}">{{ item.severity|title }}</span></td>
+          <td>{{ item.model_name }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No prediction history yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

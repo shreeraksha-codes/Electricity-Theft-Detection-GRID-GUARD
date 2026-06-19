@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Grid Guard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">GG</span>
+        <span>
+          <strong>Grid Guard</strong>
+          <small>Electricity Theft Detection</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="/">Dashboard</a>
+        <a href="/predict">Predict</a>
+        <a href="/batch">Batch</a>
+        <a href="/history">History</a>
+        <a href="/research">Research</a>
+      </nav>
+    </header>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
+

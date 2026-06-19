@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Grid Guard Dashboard{% endblock %}
+{% block content %}
+<section class="hero-band">
+  <div>
+    <p class="eyebrow">Smart grid security</p>
+    <h1>AI-assisted electricity theft detection for smart grid monitoring.</h1>
+    <p class="lede">Grid Guard analyzes smart-meter patterns, identifies suspicious consumption behavior, and supports faster risk screening for distribution networks.</p>
+  </div>
+  <div class="hero-panel">
+    <span class="metric-label">Monitoring status</span>
+    <strong>Risk Screening Active</strong>
+    <span class="status-pill">{{ metrics.status|title }}</span>
+  </div>
+</section>
+
+<section class="kpi-grid">
+  <article class="kpi">
+    <span>Test Accuracy</span>
+    <strong>{{ "%.2f"|format((metrics.primary.accuracy or 0) * 100) }}%</strong>
+  </article>
+  <article class="kpi">
+    <span>Test Precision</span>
+    <strong>{{ "%.2f"|format((metrics.primary.precision or 0) * 100) }}%</strong>
+  </article>
+  <article class="kpi">
+    <span>Test Recall</span>
+    <strong>{{ "%.2f"|format((metrics.primary.recall or 0) * 100) }}%</strong>
+  </article>
+  <article class="kpi">
+    <span>Test F1 Score</span>
+    <strong>{{ "%.2f"|format((metrics.primary.f1 or 0) * 100) }}%</strong>
+  </article>
+</section>
+
+<p class="metric-note">Metrics are measured on the provided clean test split. Real-world smart meter data may produce lower scores due to noise, missing values, and changing theft patterns.</p>
+
+<section class="dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading">
+      <h2>Dataset Balance</h2>
+      <span>{{ metrics.primary.rows }} records</span>
+    </div>
+    <div class="bar-pair" data-normal="{{ metrics.primary.class_balance.normal }}" data-theft="{{ metrics.primary.class_balance.theft }}">
+      <div>
+        <span>Normal</span>
+        <strong>{{ metrics.primary.class_balance.normal }}</strong>
+      </div>
+      <div>
+        <span>Theft</span>
+        <strong>{{ metrics.primary.class_balance.theft }}</strong>
+      </div>
+    </div>
+    <canvas id="balanceChart" height="190"></canvas>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <h2>Confusion Matrix</h2>
+      <span>Test split</span>
+    </div>
+    {% set cm = metrics.primary.confusion_matrix or [[0,0],[0,0]] %}
+    <div class="matrix">
+      <div></div><b>Pred Normal</b><b>Pred Theft</b>
+      <b>Actual Normal</b><span>{{ cm[0][0] }}</span><span>{{ cm[0][1] }}</span>
+      <b>Actual Theft</b><span>{{ cm[1][0] }}</span><span>{{ cm[1][1] }}</span>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Recent Predictions</h2>
+    <a class="text-link" href="/history">View all</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Mode</th><th>Prediction</th><th>Risk</th></tr>
+      </thead>
+      <tbody>
+        {% for item in metrics.latest_predictions %}
+        <tr>
+          <td>{{ item.created_at }}</td>
+          <td>{{ item.mode }}</td>
+          <td><span class="badge {{ item.severity }}">{{ item.prediction }}</span></td>
+          <td>{{ item.risk_percent }}%</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No predictions yet. Run a single or batch prediction to populate this table.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.GridGuard.drawBalanceChart("balanceChart");
+</script>
+{% endblock %}
