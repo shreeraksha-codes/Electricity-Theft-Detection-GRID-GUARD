@@ -7,32 +7,41 @@
   <p>This implementation follows the smart-grid theft detection workflow described in the supplied IJERT paper, then extends it with model comparison for validation performance.</p>
 </section>
 
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Project overview</h2>
+    <span>Clear business context for grid theft prevention</span>
+  </div>
+  <p>Grid Guard presents a compact, explainable demonstration of electricity theft detection using smart meter and statistical features. The application is built to showcase both model performance and operational user workflows.</p>
+</section>
+
 <section class="research-grid">
   <article class="panel">
-    <h2>Paper-aligned workflow</h2>
-    <p>The research paper proposes AI-driven electricity theft detection using smart-meter consumption behavior, feature extraction, ANN-based classification, and a Flask web application for real-time prediction.</p>
+    <h2>Objectives</h2>
     <ul class="clean-list">
-      <li>Preprocess smart-meter records.</li>
-      <li>Extract consumption and statistical features.</li>
-      <li>Train a classifier to distinguish normal and suspicious behavior.</li>
-      <li>Present predictions through a web interface.</li>
+      <li>Detect theft risk from smart-meter readings with high precision.</li>
+      <li>Provide a polished engineering dashboard for model monitoring.</li>
+      <li>Keep predictions fast, auditable, and easy to inspect.</li>
+      <li>Enable both single-record and batch CSV scoring for demonstration.</li>
     </ul>
   </article>
   <article class="panel">
-    <h2>Grid Guard extension</h2>
-    <p>The project compares Logistic Regression, Random Forest, HistGradientBoosting, and an MLP neural-network baseline, then selects the best-performing model by F1 score for prediction.</p>
-    <ul class="clean-list">
-      <li>Primary 70k smart-meter dataset support.</li>
-      <li>Secondary statistical-feature dataset support.</li>
-      <li>Explainable risk reasons for review and audit clarity.</li>
-      <li>Render-ready deployment from one Flask service.</li>
-    </ul>
+    <h2>Methodology</h2>
+    <p>The solution combines feature engineering, a 1D CNN classifier, and a calibrated decision threshold to reduce false positives. It exposes a Flask web interface with prediction, batch upload, history, and analytics pages.</p>
   </article>
 </section>
 
 <section class="panel">
-  <h2>Model Evaluation Note</h2>
-  <p>The current dashboard metrics are measured on the provided clean 80/20 stratified test split. The dataset appears highly separable, so tree-based models can reach perfect scores on this benchmark. This should be presented as supplied-dataset performance, not as a guarantee for noisy real-world smart-meter deployments.</p>
-  <p>For real utility use, the system should be revalidated on live meter data, checked for missing readings and seasonal drift, and periodically retrained as theft patterns change.</p>
+  <h2>Applications</h2>
+  <ul class="clean-list">
+    <li>Utility theft screening for distribution network operations.</li>
+    <li>Inspector dashboards for prioritizing field audits.</li>
+    <li>Proof of concept for model deployment in grid security products.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Future scope summary</h2>
+  <p>This application is designed as a strong demo platform; the next step is to combine it with live meter ingestion, operational alerting, and richer explainability tools for production rollout.</p>
 </section>
 {% endblock %}

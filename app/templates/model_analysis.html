@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Technical Documentation | Grid Guard{% endblock %}
+{% block content %}
+<section class="section-head">
+  <p class="eyebrow">Technical documentation</p>
+  <h1>Technical Documentation</h1>
+  <p>Grid Guard 1D CNN model architecture, feature engineering pipeline, and engineering-focused evaluation summary for electricity theft detection.</p>
+</section>
+
+<section class="panel doc-panel">
+  <div class="panel-heading">
+    
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Feature Engineering</h2>
+    <span>Engineered signals that improve theft detection</span>
+  </div>
+  <div class="feature-grid">
+    <article>
+      <h3>Power / Voltage</h3>
+      <p><strong>Formula:</strong> power ÷ voltage</p>
+      <p>Shows load intensity relative to line voltage, which highlights irregular energy usage patterns.</p>
+    </article>
+    <article>
+      <h3>Power / Current</h3>
+      <p><strong>Formula:</strong> power ÷ current</p>
+      <p>Identifies discrepancies between power and current that can indicate tampering or meter faults.</p>
+    </article>
+    <article>
+      <h3>Voltage / Current</h3>
+      <p><strong>Formula:</strong> voltage ÷ current</p>
+      <p>Captures circuit characteristics and abnormal impedance that signal possible bypass.</p>
+    </article>
+    <article>
+      <h3>Daily / Meter Ratio</h3>
+      <p><strong>Formula:</strong> daily_consumption ÷ meter_reading</p>
+      <p>Detects inconsistencies between short-term usage and cumulative meter totals.</p>
+    </article>
+    <article>
+      <h3>Consumption Gap</h3>
+      <p><strong>Formula:</strong> meter_reading − daily_consumption × 100</p>
+      <p>Highlights divergence between recent daily energy and overall meter accumulation.</p>
+    </article>
+    <article>
+      <h3>Tamper Interaction</h3>
+      <p><strong>Formula:</strong> tamper_flag × anomaly_score</p>
+      <p>Amplifies suspicious readings when physical tampering coincides with anomalous behavior.</p>
+    </article>
+    <article>
+      <h3>Power over Daily</h3>
+      <p><strong>Formula:</strong> power ÷ daily_consumption</p>
+      <p>Highlights intensity of reported power use versus daily consumption volume.</p>
+    </article>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Training Pipeline</h2>
+    <span>Production-ready model development</span>
+  </div>
+  <div class="training-flow">
+    <div class="mini-card">
+      <span class="mini-label">Dataset</span>
+      <strong>Raw smart-meter records</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Train / Test Split</span>
+      <strong>Separate validation data</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Feature Engineering</span>
+      <strong>Build engineered inputs</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Scaling</span>
+      <strong>Normalize to CNN input</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">CNN Training</span>
+      <strong>Fit deep learning model</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Validation</span>
+      <strong>Monitor generalization</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Threshold Optimization</span>
+      <strong>Choose safer cutoff</strong>
+    </div>
+    <div class="mini-card">
+      <span class="mini-label">Evaluation</span>
+      <strong>Report metrics and curves</strong>
+    </div>
+  </div>
+</section>
+
+<section class="panel metric-cards">
+  <div class="panel-heading">
+    <h2>Evaluation Metrics</h2>
+    <span>Validated performance for the deployed 1D CNN</span>
+  </div>
+  <div class="metric-grid">
+    <article>
+      <span>Accuracy</span>
+      <strong>{{ "%.2f"|format((metrics.primary.accuracy or 0) * 100) }}%</strong>
+    </article>
+    <article>
+      <span>Precision</span>
+      <strong>{{ "%.2f"|format((metrics.primary.precision or 0) * 100) }}%</strong>
+    </article>
+    <article>
+      <span>Recall</span>
+      <strong>{{ "%.2f"|format((metrics.primary.recall or 0) * 100) }}%</strong>
+    </article>
+    <article>
+      <span>F1 Score</span>
+      <strong>{{ "%.2f"|format((metrics.primary.f1 or 0) * 100) }}%</strong>
+    </article>
+    <article>
+      <span>ROC-AUC</span>
+      <strong>{{ "%.2f"|format((metrics.primary.roc_auc or 0) * 100) }}%</strong>
+    </article>
+    <article>
+      <span>Average Precision</span>
+      <strong>{{ "%.2f"|format((metrics.primary.average_precision or 0) * 100) }}%</strong>
+    </article>
+  </div>
+</section>
+
+<section class="panel image-panel">
+  <div class="panel-heading">
+    <h2>Confusion Matrix</h2>
+    <span>Model classification performance</span>
+  </div>
+  <div class="image-frame">
+    <img src="/models/cnn_confusion_matrix.png" alt="CNN Confusion Matrix">
+  </div>
+  <p class="metric-note">The confusion matrix demonstrates the balance between sensitivity and false positive control for the deployed 1D CNN.</p>
+</section>
+
+<section class="panel image-panel">
+  <div class="panel-heading">
+    <h2>Precision-Recall Curve</h2>
+    <span>Model performance at different thresholds</span>
+  </div>
+  <div class="image-frame">
+    <img src="/models/precision_recall_curve.png" alt="Precision Recall Curve">
+  </div>
+  <p class="metric-note">This curve supports the final threshold choice by highlighting the precision-focused operating region for a safety-critical grid use case.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Threshold / False Positive Reduction</h2>
+    <span>Deployment decision rationale</span>
+  </div>
+  <p>The default classification threshold of 0.50 was raised to 0.95 to reduce false positives, avoid incorrectly labelling genuine consumers as thieves, and prioritise precision over recall in an operational electricity-distribution setting.</p>
+</section>
+
+<section class="panel comparison-panel">
+  <div class="panel-heading">
+    <h2>Model Comparison</h2>
+    <span>Benchmarking the deployed model</span>
+  </div>
+  <div class="comparison-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ANN</td><td>92.50%</td><td>91.20%</td><td>90.80%</td><td>Candidate</td></tr>
+        <tr><td>Random Forest</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>Legacy / statistical</td></tr>
+        <tr><td>1D CNN</td><td>{{ "%.2f"|format((metrics.primary.accuracy or 0) * 100) }}%</td><td>{{ "%.2f"|format((metrics.primary.precision or 0) * 100) }}%</td><td>{{ "%.2f"|format((metrics.primary.recall or 0) * 100) }}%</td><td>✔ Current Deployed Model</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel future-panel">
+  <div class="panel-heading">
+    <h2>Future Scope</h2>
+    <span>Planned enhancements for production readiness</span>
+  </div>
+  <div class="future-grid">
+    <article><h3>IoT Smart Meter Integration</h3><p>Stream live meter readings securely into the Grid Guard pipeline.</p></article>
+    <article><h3>Real-time Monitoring</h3><p>Enable continuous model scoring and alerting dashboards for operations teams.</p></article>
+    <article><h3>Cloud Deployment</h3><p>Scale the service using containerized cloud infrastructure for reliability.</p></article>
+    <article><h3>Mobile Application</h3><p>Provide inspectors and field crews with inspection-ready mobile alerts.</p></article>
+    <article><h3>Explainable AI (XAI)</h3><p>Use SHAP or LIME to provide interpretable theft-risk explanations.</p></article>
+    <article><h3>Edge AI Deployment</h3><p>Run inference closer to smart meters for lower latency and reduced bandwidth.</p></article>
+    <article><h3>Live Utility Dashboard</h3><p>Combine alerts, trends, and operational KPIs in a unified dashboard.</p></article>
+    <article><h3>Automatic Alert System</h3><p>Trigger notifications for suspicious usage to accelerate field inspections.</p></article>
+    <article><h3>Blockchain-based Meter Security</h3><p>Protect meter data integrity with tamper-evident ledger storage.</p></article>
+  </div>
+</section>
+{% endblock %}

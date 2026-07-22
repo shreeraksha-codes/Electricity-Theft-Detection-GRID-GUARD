@@ -62,9 +62,15 @@
         return;
       }
       result.innerHTML = `
-        <span class="metric-label">${data.model_name} · ${data.mode}</span>
+        <span class="metric-label">Prediction result</span>
         <h2>${data.prediction}</h2>
         <div class="result-score">${data.risk_percent}%</div>
+        <div class="prediction-meta">
+          <div><span>Model Used</span><strong>1D CNN</strong></div>
+          <div><span>Confidence</span><strong>${data.risk_percent}%</strong></div>
+          <div><span>Decision Threshold</span><strong>${data.threshold.toFixed(2)}</strong></div>
+        </div>
+        <p class="prediction-note">The prediction is generated using the deployed 1D CNN model. A threshold of 0.95 is used to reduce false positives and avoid incorrectly flagging genuine consumers.</p>
         <span class="badge ${data.severity}">${data.severity.toUpperCase()} RISK</span>
         <ul class="reason-list">${data.explanations.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
       `;

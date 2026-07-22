@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
-from .model_service import ModelService, PRIMARY_FEATURES, STAT_FEATURES
+from .model_service import ModelService, PRIMARY_FEATURES, STAT_FEATURES, MODELS_DIR
 
 
 def create_app() -> Flask:
@@ -28,6 +28,18 @@ def create_app() -> Flask:
     @app.get("/research")
     def research_page():
         return render_template("research.html")
+
+    @app.get("/model-analysis")
+    def model_analysis_page():
+        return render_template("model_analysis.html", metrics=service.dashboard_metrics())
+
+    @app.get("/models/<path:filename>")
+    def model_asset(filename: str):
+        return send_from_directory(MODELS_DIR, filename)
+
+    @app.get("/api/health")
+    def health():
+        return jsonify({"status": "ok"})
 
     @app.get("/api/metrics")
     def metrics():
